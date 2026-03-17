@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Number Guessing Game</title>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/particles.js"></script>
+
+</head>
+
+<body>
+
+<div id="particles-js"></div>
+
+<div class="game-box">
+
+<h1>🎮 Number Guessing Game</h1>
+
+<p>Guess a number between <b>1</b> and <b>100</b></p>
+
+<p>🎯 You have <b>7 attempts</b></p>
+
+<form method="POST">
+
+<input
+type="number"
+name="guess"
+placeholder="Enter your guess"
+min="1"
+max="100"
+required
+autofocus
+>
+
+<br>
+
+<button type="submit">Guess</button>
+
+</form>
+
+<div class="progress">
+
+<div class="progress-bar" style="width: {{ progress }}%"></div>
+
+</div>
+
+<h2 id="message">{{ message }}</h2>
+
+<h3>{{ hint }}</h3>
+
+<p>Attempts: {{ attempts }} / {{ max_attempts }}</p>
+
+<a href="/restart" class="restart-btn">Restart Game</a>
+
+</div>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>
